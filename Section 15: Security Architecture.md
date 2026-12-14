@@ -106,6 +106,11 @@ These are [NIST's service models](https://csrc.nist.gov/pubs/sp/800/145/final), 
 - **Community cloud:** Infrastructure is reserved for a defined group of organizations with shared requirements, such as regulatory or mission concerns; it is not merely an online community.
 - **Hybrid cloud:** Two or more distinct private, community, or public cloud infrastructures remain separate but are linked for data or application portability. On-premises virtualization alone does not make a private cloud, and edge computing is a separate architectural pattern. See [NIST SP 800-145](https://csrc.nist.gov/pubs/sp/800/145/final).
 
+### Multicloud and Resilience
+
+- **Multicloud:** Use of services from more than one cloud provider, such as AWS and Google Cloud. It describes provider choice; **hybrid cloud** describes a combination of distinct cloud deployment models linked for portability. A multicloud design may also be hybrid.
+- Multiple providers can reduce dependence on one provider, but availability does not improve automatically. Define which workloads and data must survive a provider outage, then design and test replication, independent dependencies, traffic failover, access controls, and recovery against the required RTO and RPO. Cross-provider operation adds cost and complexity. See [AWS multicloud resilience guidance](https://docs.aws.amazon.com/solutions/multicloud-resilience-on-aws/) and [recovery terms in Section 14](<Section 14: Cyber Resilience and Redundancy.md#recovery-terms>).
+
 ### Cloud Partners and Connectivity
 
 - Brokers, managed security service providers (MSSPs), cloud access security brokers (CASBs), and independent auditors have different roles. A SOC 2 report is an attestation, not a generic “SOC certification”; [CSA STAR](https://cloudsecurityalliance.org/star) has separate certification and attestation paths.

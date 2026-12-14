@@ -1,6 +1,7 @@
 # Automation and Orchestration
 
 ## Objectives
+- 4.7 - Explain the importance of automation and orchestration related to secure operations
 - Understand automation and orchestration concepts
 - Explain common security automation use cases
 - Identify benefits and risks of automated response
@@ -18,7 +19,7 @@
 ## Automation
 
 - **Automation:** Using technology to perform repeatable tasks with minimal manual work.
-- Automation is useful for tasks that are common, predictable, and well-defined.
+- Automation is useful for tasks that are common, predictable, and well-defined. Repetition or duration alone does not establish suitability; consider reliability, consequences, and maintenance.
 
 Examples:
 - Parse logs
@@ -41,7 +42,24 @@ Example:
 ## SOAR
 
 - **SOAR:** Security Orchestration, Automation, and Response.
-- SOAR platforms connect alerts, playbooks, tools, approvals, and response actions.
+- **Orchestration** connects tools and coordinates workflows; **automation** executes repeatable tasks; **response** manages investigation, containment, remediation, and case handling.
+- Receives alerts from SIEM, EDR, cloud services, or other sources, enriches them with context, and applies playbooks/runbooks. SOAR is a workflow and response platform, not merely an event repository.
+- Example workflow: **Alert → enrich with asset/user/threat context → triage and prioritize → select playbook → act → validate and document**. Steps may loop as new evidence arrives.
+- Actions can include creating tickets, gathering evidence, notifying responders, blocking indicators, or isolating endpoints. Use asset criticality, confidence, data sensitivity, business impact, and response commitments to select actions and escalation.
+- Playbooks can be fully automated, require analyst approval for selected steps, or guide manual work. Automation should use tested logic, scoped permissions, action logging, and appropriate human oversight.
+- SIEM and SOAR can be separate products or integrated capabilities. Their combination can improve operations, but is not universally the optimal deployment; suitability depends on needs, integrations, cost, and operational maturity.
+- Security automation can also support authorized assessment and testing, but offensive or deception actions are not required features of every SOAR deployment.
+
+Source: [Microsoft Sentinel SOAR and playbooks](https://learn.microsoft.com/en-us/azure/sentinel/automation/automation).
+
+### Alert Context and Playbooks
+
+- Map alerts to incident categories and choose playbooks using asset criticality, data sensitivity, alert confidence/severity, business impact, and agreed response targets. Numeric scales and colors are organization-specific, not SOAR standards.
+- A service-level agreement can set response obligations; customer size alone is not a sufficient risk-prioritization rule.
+- A **playbook** describes an incident-handling workflow and decision points. A **runbook** documents a specific procedure. Terminology varies across products, and either can include manual or automated steps.
+- Example: a suspicious-login alert triggers user/IP enrichment and a ticket automatically; an analyst approves session revocation when the evidence supports it; the workflow validates the result and records the actions.
+
+Sources: [Microsoft Sentinel automation](https://learn.microsoft.com/en-us/azure/sentinel/automation/automation), [AWS runbooks](https://docs.aws.amazon.com/wellarchitected/latest/framework/ops_ready_to_support_use_runbooks.html).
 
 ## Automation Use Cases
 

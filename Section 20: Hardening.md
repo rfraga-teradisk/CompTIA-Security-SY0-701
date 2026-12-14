@@ -100,6 +100,19 @@ Examples:
 - Cloud IAM baseline
 - Browser security baseline
 
+### Establishing and Maintaining Baselines
+
+- Use vendor security guidance or **CIS Benchmarks** as a starting point. Benchmarks recommend secure configurations; CIS Controls describe broader security practices.
+- Identify business needs and confidentiality, integrity, and availability requirements. Adapt, test, approve, and deploy the baseline; automate configuration checks and monitor drift.
+- Record exceptions with justification, compensating controls, an owner, and a review date. Update baselines as requirements and threats change.
+
+### Specialized Hardening Targets
+
+- Harden mobile devices, workstations, servers, switches, routers, cloud resources, databases, applications, and containers.
+- **ICS/SCADA:** Prioritize safety and availability. Coordinate changes with operational teams and vendors; test patches before deployment. Use segmentation, restricted remote access, and monitoring when patching is constrained.
+- **Embedded systems, RTOS, and IoT:** Limited resources, proprietary protocols, long lifetimes, remote deployments, and unavailable updates complicate hardening. Replace default credentials, disable unused interfaces, restrict communications, and plan replacement of unsupported devices.
+- An **RTOS** supports predictable timing requirements; it does not inherently provide security. A vulnerable firmware version can expose many identical devices.
+
 ## Key Takeaways
 
 - Hardening is preventive security.

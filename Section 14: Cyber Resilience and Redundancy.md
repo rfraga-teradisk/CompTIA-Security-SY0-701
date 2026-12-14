@@ -64,11 +64,13 @@ Backup types:
 
 ## Recovery Terms
 
-- **RTO:** Recovery Time Objective; how quickly a service must be restored.
-- **RPO:** Recovery Point Objective; how much data loss is acceptable.
-- **MTD:** Maximum Tolerable Downtime; longest acceptable outage.
-- **MTTR:** Mean Time To Repair.
-- **MTBF:** Mean Time Between Failures.
+- **RTO (Recovery Time Objective):** Target time to restore a service or system resource after disruption. Set it short enough to meet the business process's MTD, allowing time for any work needed after the system is restored.
+- **RPO (Recovery Point Objective):** Point in time to which data must be recovered; it expresses the maximum tolerable data loss in time (for example, a four-hour RPO may require a recovery point no more than four hours before the outage).
+- **MTD (Maximum Tolerable Downtime):** Longest time a business process can be disrupted without unacceptable harm. RTO normally needs to be shorter than MTD.
+- **MTTR (Mean Time to Repair):** Average time to repair a failed, repairable system or component.
+- **MTBF (Mean Time Between Failures):** Average operating time between failures of a repairable item: total operating time divided by the number of failures. This is a duration, not a failure rate.
+
+See [NIST's contingency planning guidance](https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final) for RTO, RPO, and MTD, and [IBM's MTBF explanation](https://www.ibm.com/think/topics/mtbf) for the MTBF calculation.
 
 ## Site Types
 
@@ -78,12 +80,16 @@ Backup types:
 
 ## Business Continuity and Disaster Recovery
 
-- **Business Continuity:** Keeps essential business functions operating during disruption.
-- **Disaster Recovery:** Restores technology systems after disruption.
+- **Business continuity plan (BCP):** Documents how business processes will continue during and after a significant disruption, including people, facilities, communications, and technology.
+- **Continuity of operations plan (COOP):** Focuses on sustaining an organization's mission-essential functions. COOP and BCP are related terms, but their scope is not always identical.
+- **Disaster recovery plan (DRP):** Describes how to recover information systems after a major disruption. It supports the broader continuity effort.
+- **Business impact analysis (BIA):** Identifies critical processes and system dependencies, estimates the impact of disruption, and sets recovery priorities and objectives such as MTD, RTO, and RPO.
 
 Example:
 - Business continuity may define how payroll continues.
 - Disaster recovery may define how payroll servers are restored.
+
+[NIST SP 800-34 Rev. 1](https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final) describes seven information-system contingency planning steps: establish a policy, conduct a BIA, identify preventive controls, create contingency strategies, develop the plan, test and train, and maintain the plan. An after-action report can feed lessons learned into plan maintenance; it is not a separate seventh step. Backup and restore procedures are part of the recovery strategy and should be tested against the RTO and RPO.
 
 ## Testing and Validation
 

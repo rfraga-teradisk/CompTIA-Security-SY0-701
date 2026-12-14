@@ -71,6 +71,21 @@ Asset lifecycle stages:
 
 **Decommissioning** retires an asset or service: remove its access and network exposure, preserve required records or data, update inventory and dependencies, and sanitize storage before reuse or disposal. Personnel **offboarding** handles a person's departure and access; it may include collecting assigned assets, but the processes have different scopes. See [Personnel Offboarding](<Section 17: Identity and Access Management (IAM) Solutions.md#personnel-offboarding>).
 
+### Acquisition, Assignment, and Tracking
+
+- During procurement, assess supplier trust, security requirements, licensing, support lifetime, and lifecycle costs.
+- Record an accountable **owner**, operational **custodian**, and assigned user or department. Owners decide protection requirements; custodians implement day-to-day handling controls.
+- Connect physical assets and cloud resources to inventory records through asset tags, barcodes, QR codes, or logical identifiers. Track classification, location, assignment, and status changes.
+- **Enumeration** discovers assets and their attributes. Reconcile discovery with inventory and CMDB records to identify missing, duplicate, unsupported, or unauthorized assets, including **shadow IT**.
+- Inventory and endpoint/cloud management tools support tracking. SIEM and SOAR can correlate activity and automate responses but do not replace inventory. RADIUS accounting records network access activity; LDAPS protects directory access and is not an asset-accounting protocol.
+
+### Sanitization and Disposal
+
+- Check retention requirements and legal holds before deleting records. Preserve required data, revoke credentials, remove access, and update inventory when retiring assets.
+- Choose **clear**, **purge**, or **destroy** based on media type, sensitivity, and intended reuse. Ordinary deletion or formatting may leave recoverable data; repeated overwrite passes are not appropriate for every storage technology.
+- **Cryptographic erase** sanitizes necessary encryption keys to make encrypted data inaccessible when its technical prerequisites are met. Account for key copies, snapshots, backups, and provider-controlled storage before assuming cloud data is irrecoverable.
+- Verify sanitization results and retain disposal records or certificates of destruction where required. Destruction is one disposal option, not a mandatory separate phase for every asset. See [NIST SP 800-88 Rev. 2](https://csrc.nist.gov/pubs/sp/800/88/r2/final).
+
 ## Configuration Management
 
 - **Configuration management (CM):** Maintains an accurate, approved record of system components, settings, versions, and dependencies throughout their lifecycle. It supports secure baselines, change impact analysis, incident response, troubleshooting, and vulnerability and patch management. See [NIST SP 800-128](https://csrc.nist.gov/pubs/sp/800/128/upd1/final).
